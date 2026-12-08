@@ -19,3 +19,4 @@ export const greeting = (name: string, locale: GreetingLocale = "en") => {
 // paired sample 12082217 5
 // paired sample 12082217 6
 // paired sample 12082217 7
+// paired sample 12082217 8

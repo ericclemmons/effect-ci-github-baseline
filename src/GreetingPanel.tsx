@@ -14,11 +14,12 @@ export function GreetingPanel() {
         Language
         <select value={locale} onChange={event => {
           const value = event.target.value;
-          if (value === "en" || value === "es" || value === "fr") setLocale(value);
+          if (value === "en" || value === "es" || value === "fr" || value === "it") setLocale(value);
         }}>
           <option value="en" lang="en">English</option>
           <option value="es" lang="es">Español</option>
           <option value="fr" lang="fr">Français</option>
+          <option value="it" lang="it">Italiano</option>
         </select>
       </label>
     </div>

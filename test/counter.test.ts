@@ -8,3 +8,11 @@ test("decrement stops at zero", () => { assert.equal(decrement(4), 3); assert.eq
 
 import { reset } from "../src/counter.ts";
 test("reset returns to the initial value", () => assert.equal(reset(), 0));
+for (const step of [1, 5, 10]) {
+  test(`counter supports step ${step} and clamps at zero`, () => {
+    assert.equal(increment(2, step), 2 + step);
+    assert.equal(decrement(20, step), 20 - step);
+    assert.equal(decrement(0, step), 0);
+    assert.equal(decrement(step - 1, step), 0);
+  });
+}

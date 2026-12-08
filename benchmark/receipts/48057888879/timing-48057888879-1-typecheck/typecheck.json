@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "typecheck",
+  "startedAt": "2026-12-08T12:16:22.676Z",
+  "finishedAt": "2026-12-08T12:16:22.777Z",
+  "elapsedMs": 100.994743,
+  "sha": "eb688cefc978af8900e20deb08f8b5c21d8a59a0",
+  "runId": "48057888879",
+  "attempt": "1",
+  "runner": "Linux",
+  "results": [
+    {
+      "name": "typecheck",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 100.829454
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "cohort": "single",
+    "mode": "native-four",
+    "samples": 4,
+    "total_job_seconds": 313.0,
+    "mean_job_seconds": 78.25,
+    "median_feedback_seconds": 30.5,
+    "median_execution_seconds": 0.369173198,
+    "cache_hits": 0,
+    "cache_misses": 0
+  },
+  {
+    "cohort": "single",
+    "mode": "native-one",
+    "samples": 4,
+    "total_job_seconds": 72.0,
+    "mean_job_seconds": 18.0,
+    "median_feedback_seconds": 22.0,
+    "median_execution_seconds": 0.5614289155,
+    "cache_hits": 0,
+    "cache_misses": 0
+  },
+  {
+    "cohort": "single",
+    "mode": "effect-force",
+    "samples": 4,
+    "total_job_seconds": 84.0,
+    "mean_job_seconds": 21.0,
+    "median_feedback_seconds": 23.0,
+    "median_execution_seconds": 0.9909896715,
+    "cache_hits": 0,
+    "cache_misses": 0
+  },
+  {
+    "cohort": "single",
+    "mode": "effect",
+    "samples": 4,
+    "total_job_seconds": 85.0,
+    "mean_job_seconds": 21.25,
+    "median_feedback_seconds": 24.0,
+    "median_execution_seconds": 1.099091472,
+    "cache_hits": 0,
+    "cache_misses": 16
+  },
+  {
+    "cohort": "multi",
+    "mode": "native-four",
+    "samples": 9,
+    "total_job_seconds": 693.0,
+    "mean_job_seconds": 77.0,
+    "median_feedback_seconds": 26.0,
+    "median_execution_seconds": 0.389619448,
+    "cache_hits": 0,
+    "cache_misses": 0
+  },
+  {
+    "cohort": "multi",
+    "mode": "native-one",
+    "samples": 9,
+    "total_job_seconds": 184.0,
+    "mean_job_seconds": 20.444444444444443,
+    "median_feedback_seconds": 22.0,
+    "median_execution_seconds": 0.549713097,
+    "cache_hits": 0,
+    "cache_misses": 0
+  },
+  {
+    "cohort": "multi",
+    "mode": "effect-force",
+    "samples": 9,
+    "total_job_seconds": 192.0,
+    "mean_job_seconds": 21.333333333333332,
+    "median_feedback_seconds": 22.0,
+    "median_execution_seconds": 0.9990853959999999,
+    "cache_hits": 0,
+    "cache_misses": 0
+  },
+  {
+    "cohort": "multi",
+    "mode": "effect",
+    "samples": 9,
+    "total_job_seconds": 221.0,
+    "mean_job_seconds": 24.555555555555557,
+    "median_feedback_seconds": 27.0,
+    "median_execution_seconds": 1.0144709360000002,
+    "cache_hits": 3,
+    "cache_misses": 33
+  }
+]

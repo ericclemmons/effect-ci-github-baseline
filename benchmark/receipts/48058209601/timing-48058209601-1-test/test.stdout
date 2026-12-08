@@ -1,0 +1,24 @@
+✔ counter advances from zero and a positive value (1.171602ms)
+✔ decrement stops at zero (0.227483ms)
+✔ reset returns to the initial value (0.19342ms)
+✔ counter supports step 1 and clamps at zero (0.188273ms)
+✔ counter supports step 5 and clamps at zero (0.167874ms)
+✔ counter supports step 10 and clamps at zero (0.152881ms)
+✔ greeting addresses the visitor (1.515619ms)
+✔ blank input welcomes a visitor (0.221382ms)
+✔ surrounding spaces are ignored (0.138297ms)
+✔ Spanish greeting and fallback (0.135436ms)
+✔ French greeting and fallback (0.14358ms)
+✔ search finds React documentation (5.413536ms)
+✔ empty search shows all resources (0.29365ms)
+✔ search ignores case and surrounding spaces (1.192622ms)
+✔ unmatched search has no results (0.217832ms)
+✔ category filters compose with text search (0.218927ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.17098

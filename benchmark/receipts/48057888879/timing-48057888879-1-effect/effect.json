@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "mode": "effect",
+  "startedAt": "2026-12-08T12:16:26.704Z",
+  "finishedAt": "2026-12-08T12:16:27.673Z",
+  "elapsedMs": 968.829744,
+  "sha": "eb688cefc978af8900e20deb08f8b5c21d8a59a0",
+  "runId": "48057888879",
+  "attempt": "1",
+  "runner": "Linux",
+  "results": [
+    {
+      "name": "effect",
+      "args": [
+        "exec",
+        "effect-ci",
+        "run",
+        "lint",
+        "typecheck",
+        "test",
+        "build",
+        "--local",
+        "--format=json",
+        "-v"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 968.691396
+    }
+  ]
+}

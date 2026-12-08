@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "lint",
+  "startedAt": "2026-12-08T12:16:57.252Z",
+  "finishedAt": "2026-12-08T12:16:57.361Z",
+  "elapsedMs": 108.391029,
+  "sha": "be7b1b329f5314e713d46344800406043a825bdf",
+  "runId": "48057966656",
+  "attempt": "1",
+  "runner": "Linux",
+  "results": [
+    {
+      "name": "lint",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 108.18289899999999
+    }
+  ]
+}

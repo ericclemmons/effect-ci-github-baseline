@@ -1,0 +1,34 @@
+✔ counter defaults to steps of one (1.609142ms)
+✔ counter increases and decreases by 1 (0.396377ms)
+✔ decrement clamps at zero for step 1 (0.995916ms)
+✔ counter increases and decreases by 5 (0.751406ms)
+✔ decrement clamps at zero for step 5 (0.975899ms)
+✔ counter increases and decreases by 10 (0.212621ms)
+✔ decrement clamps at zero for step 10 (0.154852ms)
+✔ changing steps and resetting keeps counter behavior consistent (0.184037ms)
+✔ greeting addresses the visitor (1.616095ms)
+✔ blank input welcomes a visitor (0.278965ms)
+✔ surrounding spaces are ignored (0.176612ms)
+✔ en welcomes a named visitor and trims surrounding whitespace (0.170912ms)
+✔ en uses its localized fallback for empty and whitespace-only names (0.288463ms)
+✔ es welcomes a named visitor and trims surrounding whitespace (0.158118ms)
+✔ es uses its localized fallback for empty and whitespace-only names (0.243388ms)
+✔ fr welcomes a named visitor and trims surrounding whitespace (0.128102ms)
+✔ fr uses its localized fallback for empty and whitespace-only names (0.567058ms)
+✔ search finds React documentation (2.879145ms)
+✔ empty search shows all resources (0.322307ms)
+✔ search ignores case and surrounding spaces (0.221787ms)
+✔ unmatched search has no results (0.214735ms)
+✔ docs category preserves the three documentation resources (0.311196ms)
+✔ community category exposes the Vite community link (0.252686ms)
+✔ search combines normalized text and category (0.28645ms)
+✔ all category and default search include both Vite resources (0.288183ms)
+✔ whitespace-only search respects category (0.33942ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 210.037746

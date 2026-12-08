@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "mode": "effect-force",
+  "startedAt": "2026-12-08T12:15:33.582Z",
+  "finishedAt": "2026-12-08T12:15:34.582Z",
+  "elapsedMs": 999.085396,
+  "sha": "5a91920288e3bb0adb91dcba3d90f018651b2ffc",
+  "runId": "48057736092",
+  "attempt": "1",
+  "runner": "Linux",
+  "results": [
+    {
+      "name": "effect-force",
+      "args": [
+        "exec",
+        "effect-ci",
+        "run",
+        "lint",
+        "typecheck",
+        "test",
+        "build",
+        "--local",
+        "--format=json",
+        "-v",
+        "--force"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 998.8965019999999
+    }
+  ]
+}

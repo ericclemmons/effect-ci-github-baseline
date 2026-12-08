@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "run",
+  "location": "local",
+  "targets": [
+    "lint",
+    "typecheck",
+    "test",
+    "build"
+  ],
+  "workflow": "matched-ci/lint+typecheck+test+build",
+  "plan": {
+    "workflowId": "matched-ci/lint+typecheck+test+build",
+    "environment": "test",
+    "mode": "execute",
+    "nodes": [
+      {
+        "id": "checkout",
+        "after": [],
+        "dependencies": [],
+        "commands": [],
+        "artifacts": [],
+        "optional": false,
+        "options": {},
+        "secrets": [],
+        "status": "complete"
+      },
+      {
+        "id": "build",
+        "after": [],
+        "dependencies": [
+          "checkout"
+        ],
+        "commands": [
+          {
+            "command": "pnpm run build",
+            "cwd": "/home/runner/work/effect-ci-github-baseline/effect-ci-github-baseline"
+          },
+          {
+            "command": "pnpm run build",
+            "cwd": "/home/runner/work/effect-ci-github-baseline/effect-ci-github-baseline"
+          }
+        ],
+        "artifacts": [],
+        "optional": false,
+        "options": {},
+        "secrets": [],
+        "status": "complete"
+      },
+      {
+        "id": "lint",
+        "after": [],
+        "dependencies": [
+          "checkout"
+        ],
+        "commands": [
+          {
+            "command": "pnpm run lint",
+            "cwd": "/home/runner/work/effect-ci-github-baseline/effect-ci-github-baseline"
+          },
+          {
+            "command": "pnpm run lint",
+            "cwd": "/home/runner/work/effect-ci-github-baseline/effect-ci-github-baseline"
+          }
+        ],
+        "artifacts": [],
+        "optional": false,
+        "options": {},
+        "secrets": [],
+        "status": "complete"
+      },
+      {
+        "id": "test",
+        "after": [],
+        "dependencies": [
+          "checkout"
+        ],
+        "commands": [
+          {
+            "command": "pnpm run test",
+            "cwd": "/home/runner/work/effect-ci-github-baseline/effect-ci-github-baseline"
+          },
+          {
+            "command": "pnpm run test",
+            "cwd": "/home/runner/work/effect-ci-github-baseline/effect-ci-github-baseline"
+          }
+        ],
+        "artifacts": [],
+        "optional": false,
+        "options": {},
+        "secrets": [],
+        "status": "complete"
+      },
+      {
+        "id": "typecheck",
+        "after": [],
+        "dependencies": [
+          "checkout"
+        ],
+        "commands": [
+          {
+            "command": "pnpm run typecheck",
+            "cwd": "/home/runner/work/effect-ci-github-baseline/effect-ci-github-baseline"
+          },
+          {
+            "command": "pnpm run typecheck",
+            "cwd": "/home/runner/work/effect-ci-github-baseline/effect-ci-github-baseline"
+          }
+        ],
+        "artifacts": [],
+        "optional": false,
+        "options": {},
+        "secrets": [],
+        "status": "complete"
+      }
+    ]
+  },
+  "logs": [
+    {
+      "step": "lint",
+      "level": "Info",
+      "message": "pnpm run lint: cache miss, 'src/ResourcePanel.tsx' changed"
+    },
+    {
+      "step": "typecheck",
+      "level": "Info",
+      "message": "pnpm run typecheck: cache miss, 'src/ResourcePanel.tsx' changed"
+    },
+    {
+      "step": "test",
+      "level": "Info",
+      "message": "pnpm run test: cache miss, 'src/resources.ts' changed"
+    },
+    {
+      "step": "build",
+      "level": "Info",
+      "message": "pnpm run build: cache miss, 'src/ResourcePanel.tsx' changed"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+✔ counter advances from zero and a positive value (1.193395ms)
+✔ decrement stops at zero (0.236661ms)
+✔ reset returns to the initial value (0.250727ms)
+✔ greeting addresses the visitor (1.223951ms)
+✔ blank input welcomes a visitor (0.217896ms)
+✔ surrounding spaces are ignored (0.240278ms)
+✔ search finds React documentation (2.535035ms)
+✔ empty search shows all resources (0.357997ms)
+✔ search ignores case and surrounding spaces (0.242492ms)
+✔ unmatched search has no results (0.217295ms)
+✔ docs category preserves the three documentation resources (0.283388ms)
+✔ community category exposes the Vite community link (0.293006ms)
+✔ search combines normalized text and category (0.483741ms)
+✔ all category and default search include both Vite resources (0.427146ms)
+✔ whitespace-only search respects category (0.95507ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 482.35565

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "test",
+  "startedAt": "2026-12-08T12:17:50.241Z",
+  "finishedAt": "2026-12-08T12:17:50.502Z",
+  "elapsedMs": 260.356949,
+  "sha": "f5884a809ffa264b6bf1573ea39125f75a3d79ef",
+  "runId": "48058087195",
+  "attempt": "1",
+  "runner": "Linux",
+  "results": [
+    {
+      "name": "test",
+      "args": [
+        "run",
+        "test"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 260.148225
+    }
+  ]
+}

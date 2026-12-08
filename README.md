@@ -29,3 +29,7 @@ Each collection creates a separate timestamped `.measurements/` directory.
 
 Choose a counter step of 1, 5 or 10, select a greeting language, and filter
 resources by category. This documentation revision changes no application code.
+
+## Completed CI comparison
+
+See [the measured single-agent / multi-agent comparison](benchmark/README.md), including the plain one-job control and actual Effect CI cache results.

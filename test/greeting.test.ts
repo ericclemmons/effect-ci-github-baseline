@@ -9,6 +9,7 @@ const examples = [
   { locale: "en", name: "Eric", expected: "Hello, Eric!", blank: "Hello, visitor!" },
   { locale: "es", name: "María", expected: "Hola, María!", blank: "Hola, visitante!" },
   { locale: "fr", name: "Élodie", expected: "Bonjour, Élodie!", blank: "Bonjour, visiteur!" },
+  { locale: "it", name: "Niccolò", expected: "Ciao, Niccolò!", blank: "Ciao, visitatore!" },
 ] as const;
 
 for (const { locale, name, expected, blank } of examples) {

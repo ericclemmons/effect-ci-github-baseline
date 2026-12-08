@@ -1,9 +1,10 @@
-export type GreetingLocale = "en" | "es" | "fr";
+export type GreetingLocale = "en" | "es" | "fr" | "it";
 
 const translations = {
   en: { hello: "Hello", visitor: "visitor" },
   es: { hello: "Hola", visitor: "visitante" },
   fr: { hello: "Bonjour", visitor: "visiteur" },
+  it: { hello: "Ciao", visitor: "visitatore" },
 };
 
 export const greeting = (name: string, locale: GreetingLocale = "en") => {

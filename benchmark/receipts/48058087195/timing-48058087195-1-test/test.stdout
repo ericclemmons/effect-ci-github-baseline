@@ -1,0 +1,29 @@
+✔ counter defaults to steps of one (1.765905ms)
+✔ counter increases and decreases by 1 (0.285889ms)
+✔ decrement clamps at zero for step 1 (0.403801ms)
+✔ counter increases and decreases by 5 (0.174919ms)
+✔ decrement clamps at zero for step 5 (0.268245ms)
+✔ counter increases and decreases by 10 (0.216818ms)
+✔ decrement clamps at zero for step 10 (0.349178ms)
+✔ changing steps and resetting keeps counter behavior consistent (0.243849ms)
+✔ greeting addresses the visitor (1.884268ms)
+✔ blank input welcomes a visitor (0.21761ms)
+✔ surrounding spaces are ignored (0.231005ms)
+✔ en welcomes a named visitor and trims surrounding whitespace (0.258427ms)
+✔ en uses its localized fallback for empty and whitespace-only names (0.258266ms)
+✔ es welcomes a named visitor and trims surrounding whitespace (0.162215ms)
+✔ es uses its localized fallback for empty and whitespace-only names (0.18055ms)
+✔ fr welcomes a named visitor and trims surrounding whitespace (0.215606ms)
+✔ fr uses its localized fallback for empty and whitespace-only names (0.242447ms)
+✔ search finds React documentation (2.053827ms)
+✔ empty search shows all resources (0.259879ms)
+✔ search ignores case and surrounding spaces (0.280218ms)
+✔ unmatched search has no results (0.199996ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191.630267

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "mode": "native-one",
+  "startedAt": "2026-12-08T12:14:18.194Z",
+  "finishedAt": "2026-12-08T12:14:18.743Z",
+  "elapsedMs": 549.7130970000001,
+  "sha": "fe38eac28985740bd92c4ef96043c723f4d0f1e7",
+  "runId": "48057523586",
+  "attempt": "1",
+  "runner": "Linux",
+  "results": [
+    {
+      "name": "lint",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 150.607225
+    },
+    {
+      "name": "typecheck",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 346.293094
+    },
+    {
+      "name": "test",
+      "args": [
+        "run",
+        "test"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 404.495435
+    },
+    {
+      "name": "build",
+      "args": [
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 542.5251920000001
+    }
+  ]
+}

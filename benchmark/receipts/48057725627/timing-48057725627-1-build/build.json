@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "build",
+  "startedAt": "2026-12-08T12:15:28.282Z",
+  "finishedAt": "2026-12-08T12:15:28.616Z",
+  "elapsedMs": 333.693761,
+  "sha": "0cdc81bf8c916eea0ec9a6e0f4728ad978b10a4d",
+  "runId": "48057725627",
+  "attempt": "1",
+  "runner": "Linux",
+  "results": [
+    {
+      "name": "build",
+      "args": [
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 333.52587
+    }
+  ]
+}

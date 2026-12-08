@@ -1,0 +1,23 @@
+✔ counter defaults to steps of one (1.14325ms)
+✔ counter increases and decreases by 1 (0.17815ms)
+✔ decrement clamps at zero for step 1 (0.163888ms)
+✔ counter increases and decreases by 5 (0.113091ms)
+✔ decrement clamps at zero for step 5 (0.133452ms)
+✔ counter increases and decreases by 10 (0.112631ms)
+✔ decrement clamps at zero for step 10 (0.11237ms)
+✔ changing steps and resetting keeps counter behavior consistent (0.177919ms)
+✔ greeting addresses the visitor (1.18971ms)
+✔ blank input welcomes a visitor (0.192741ms)
+✔ surrounding spaces are ignored (0.169447ms)
+✔ search finds React documentation (9.825702ms)
+✔ empty search shows all resources (0.276999ms)
+✔ search ignores case and surrounding spaces (1.831271ms)
+✔ unmatched search has no results (0.164079ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 300.712809

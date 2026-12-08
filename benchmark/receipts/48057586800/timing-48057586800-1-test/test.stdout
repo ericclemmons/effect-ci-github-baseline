@@ -1,0 +1,24 @@
+✔ counter advances from zero and a positive value (0.936798ms)
+✔ decrement stops at zero (0.190479ms)
+✔ reset returns to the initial value (0.143877ms)
+✔ greeting addresses the visitor (1.079424ms)
+✔ blank input welcomes a visitor (0.221475ms)
+✔ surrounding spaces are ignored (0.126021ms)
+✔ en welcomes a named visitor and trims surrounding whitespace (0.154735ms)
+✔ en uses its localized fallback for empty and whitespace-only names (0.223919ms)
+✔ es welcomes a named visitor and trims surrounding whitespace (0.109726ms)
+✔ es uses its localized fallback for empty and whitespace-only names (0.228686ms)
+✔ fr welcomes a named visitor and trims surrounding whitespace (0.148114ms)
+✔ fr uses its localized fallback for empty and whitespace-only names (0.721642ms)
+✔ search finds React documentation (1.442032ms)
+✔ empty search shows all resources (0.167573ms)
+✔ search ignores case and surrounding spaces (0.212242ms)
+✔ unmatched search has no results (0.133472ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.157967

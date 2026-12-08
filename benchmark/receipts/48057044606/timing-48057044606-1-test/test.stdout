@@ -1,0 +1,18 @@
+✔ counter advances from zero and a positive value (1.071905ms)
+✔ decrement stops at zero (0.202943ms)
+✔ reset returns to the initial value (0.20659ms)
+✔ greeting addresses the visitor (1.124832ms)
+✔ blank input welcomes a visitor (0.205139ms)
+✔ surrounding spaces are ignored (0.177857ms)
+✔ search finds React documentation (2.626046ms)
+✔ empty search shows all resources (0.231056ms)
+✔ search ignores case and surrounding spaces (0.262573ms)
+✔ unmatched search has no results (0.183578ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160.52674

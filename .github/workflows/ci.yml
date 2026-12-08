@@ -1,20 +1,14 @@
-name: Matched CI comparison
+name: GitHub CI
 on:
   pull_request:
   push:
-    branches: [main, 'experiment/**']
-  workflow_dispatch:
+    branches: [main]
 permissions:
   contents: read
 jobs:
-  compare:
-    name: ${{ matrix.mode }}
+  checks:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        mode: [lint, typecheck, test, build, native-one, effect-force, effect]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -23,19 +17,7 @@ jobs:
           node-version: '24'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - uses: actions/cache@v4
-        if: matrix.mode == 'effect'
-        with:
-          path: .effect-ci/cache/trace
-          key: trace-linux-x64-node24-pnpm12-effect0118-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            trace-linux-x64-node24-pnpm12-effect0118-${{ hashFiles('pnpm-lock.yaml') }}-
-      - name: Measure checks
-        run: node scripts/measure.mjs ${{ matrix.mode }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: timing-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.mode }}
-          path: .measurements/live/
-          include-hidden-files: true
-          retention-days: 30
+      - run: pnpm run lint
+      - run: pnpm run typecheck
+      - run: pnpm run test
+      - run: pnpm run build

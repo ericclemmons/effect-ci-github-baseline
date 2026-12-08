@@ -7,7 +7,7 @@ const checkout = CI.action("checkout", function* () {
 const check = (name: string) => CI.check(name, function* () {
   const workspace = yield* checkout();
   return () => workspace.exec(`pnpm run ${name}`);
-});
+}, { reuse: true });
 export const lint = check("lint");
 export const typecheck = check("typecheck");
 export const test = check("test");

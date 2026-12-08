@@ -23,7 +23,16 @@ The original four-job pilot is a separate dataset. Its numbers are not mixed int
 
 During feature/landing runs, the Effect CI logs show 0/16 command hits for the single-agent cohort and 3/36 for the multi-agent cohort. Whole-project lint/typecheck/build invalidate as the app changes. More agents did not make these checks independent.
 
-Both same-SHA repeat runs and both documentation-only PRs achieved **4/4 command-cache hits**. Warm execution took 0.34–0.43 seconds, including the CLI wrapper. Native one-job checks on feature revisions took a median 0.55–0.56 seconds. A few tenths of a second cannot outweigh runner startup, dependency setup, cache transfer, and artifact upload. These command times are separate from the end-to-end times above.
+Both same-SHA repeat runs and both documentation-only PRs achieved **4/4 command-cache hits**. Warm execution took 0.34–0.43 seconds, including the CLI wrapper. Native one-job checks on feature revisions took a median 0.55–0.56 seconds. Runner startup, dependency setup, cache transfer, and artifact upload dominate these very short checks. Warm probes sometimes did finish sooner with Effect CI; that narrower result should not be hidden:
+
+| Warm probe | Native one-job execution / time to green | Effect CI execution / time to green |
+|---|---:|---:|
+| One agent, same SHA | 0.727 s / 19 s | 0.339 s / 18 s |
+| Three agents, same SHA | 0.676 s / 18 s | 0.337 s / 23 s |
+| One agent, docs-only PR | 0.634 s / 24 s | 0.406 s / 23 s |
+| Three agents, docs-only PR | 0.511 s / 29 s | 0.432 s / 22 s |
+
+These are one sample per condition, not stable latency estimates. Cache hits reduce execution time; scheduler/setup variation can still dominate end-to-end results. Feature-development averages above favor native one-job CI. Command timings are separate from end-to-end timings.
 
 ## What ran
 

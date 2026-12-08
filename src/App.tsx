@@ -1,4 +1,4 @@
-import { increment } from "./counter";
+import { increment, decrement, reset } from "./counter";
 import { useState } from "react";
 import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
@@ -28,6 +28,8 @@ function App() {
         <button type="button" className="counter" onClick={() => setCount((count) => increment(count))}>
           Count is {count}
         </button>
+        <button type="button" className="counter" disabled={count === 0} onClick={() => setCount(decrement)}>Decrease</button>
+        <button type="button" className="counter" onClick={() => setCount(reset())}>Reset</button>
 
       </section>
 

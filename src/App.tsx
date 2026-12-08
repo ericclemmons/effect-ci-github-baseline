@@ -1,6 +1,7 @@
-import { increment } from "./counter";
+import { increment, decrement, reset } from "./counter";
 import { useState } from "react";
 import { searchResources } from "./resources";
+import { greeting } from "./greeting";
 import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
@@ -10,6 +11,7 @@ function App() {
   const [count, setCount] = useState(0);
   const [query, setQuery] = useState("");
   const matches = searchResources(query);
+  const [name, setName] = useState("visitor");
 
 
 
@@ -23,7 +25,8 @@ function App() {
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
         <div>
-          <h1>Get started</h1>
+          <h1>{greeting(name)}</h1>
+          <label>Your name <input value={name} onChange={(event) => setName(event.target.value)} /></label>
           <p>
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p>
@@ -31,6 +34,8 @@ function App() {
         <button type="button" className="counter" onClick={() => setCount((count) => increment(count))}>
           Count is {count}
         </button>
+        <button type="button" className="counter" disabled={count === 0} onClick={() => setCount(decrement)}>Decrease</button>
+        <button type="button" className="counter" onClick={() => setCount(reset())}>Reset</button>
 
       </section>
 

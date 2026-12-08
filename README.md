@@ -5,7 +5,7 @@ Run `pnpm install --frozen-lockfile`, then `pnpm dev`.
 
 ## Experiment
 
-First sample: one coding agent, three feature PRs, three pushed revisions per PR,
+First sample: one coding agent, three feature PRs, three feature revisions per PR plus an integration revision for PR #3,
 squash merges into main. GitHub Actions runs lint, typecheck, tests and build
 on PR revisions and main pushes. Standard pnpm dependency cache enabled;
 no check-result reuse, artificial sleeps or cancellation. No deployment.
@@ -17,3 +17,10 @@ This is one real pilot, not a multi-agent speedup claim or a statistical benchma
 
 Later comparisons must replay the same changes, use the same commands and account
 for dependency-cache conditions and runner differences. Preserve this baseline.
+
+PR #3 needed a real merge-conflict resolution after PRs #1 and #2 landed.
+Its fourth push retains both the greeting and search state/imports, reruns all
+checks, and is included in the measurements.
+
+Export raw evidence and chart-ready CSV with `python3 scripts/collect.py`.
+Each collection creates a separate timestamped `.measurements/` directory.

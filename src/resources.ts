@@ -1,6 +1,16 @@
-export const resources = [
-  { title: "Vite documentation", url: "https://vite.dev/" },
-  { title: "React documentation", url: "https://react.dev/" },
-  { title: "TypeScript handbook", url: "https://www.typescriptlang.org/docs/" },
+export type ResourceCategory = "docs" | "community";
+export type ResourceFilter = "all" | ResourceCategory;
+
+export const resources: { title: string; url: string; category: ResourceCategory }[] = [
+  { title: "Vite documentation", url: "https://vite.dev/", category: "docs" },
+  { title: "React documentation", url: "https://react.dev/", category: "docs" },
+  { title: "TypeScript handbook", url: "https://www.typescriptlang.org/docs/", category: "docs" },
+  { title: "Vite community", url: "https://chat.vite.dev/", category: "community" },
 ];
-export const searchResources = (query: string) => resources.filter((resource) => resource.title.toLowerCase().includes(query.trim().toLowerCase()));
+export const searchResources = (query: string, category: ResourceFilter = "all") => {
+  const search = query.trim().toLowerCase();
+  return resources.filter(resource =>
+    (category === "all" || resource.category === category) &&
+    resource.title.toLowerCase().includes(search)
+  );
+};

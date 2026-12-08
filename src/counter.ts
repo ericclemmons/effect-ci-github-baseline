@@ -1,3 +1,3 @@
-export const increment = (count: number) => count + 1;
-export const decrement = (count: number) => Math.max(0, count - 1);
+export const increment = (count: number, step = 1) => count + step;
+export const decrement = (count: number, step = 1) => Math.max(0, count - step);
 export const reset = () => 0;

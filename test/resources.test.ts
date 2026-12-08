@@ -6,6 +6,21 @@ test("empty search shows all resources", () => assert.equal(searchResources("").
 test("search ignores case and surrounding spaces", () => assert.equal(searchResources(" REACT ").length, 1));
 test("unmatched search has no results", () => assert.deepEqual(searchResources("missing"), []));
 
+test("search matches every query word regardless of order or whitespace", () => {
+  for (const query of ["React documentation", "documentation React", " \tDOCUMENTATION\n  react\r\n"]) {
+    assert.deepEqual(searchResources(query).map(r => r.title), ["React documentation"]);
+  }
+  assert.deepEqual(searchResources("React missing"), []);
+  assert.deepEqual(searchResources("React Vite"), []);
+});
+
+test("multi-word search retains category filtering and partial matches", () => {
+  assert.deepEqual(searchResources("doc vite", "docs").map(r => r.title), ["Vite documentation"]);
+  assert.deepEqual(searchResources("community vite", "community").map(r => r.title), ["Vite community"]);
+  assert.deepEqual(searchResources("doc vite", "community"), []);
+  assert.deepEqual(searchResources("community vite", "docs"), []);
+});
+
 test("docs category preserves the three documentation resources", () => {
   assert.deepEqual(searchResources("", "docs").map(r => r.title), [
     "Vite documentation", "React documentation", "TypeScript handbook",

@@ -8,9 +8,9 @@ export const resources: { title: string; url: string; category: ResourceCategory
   { title: "Vite community", url: "https://chat.vite.dev/", category: "community" },
 ];
 export const searchResources = (query: string, category: ResourceFilter = "all") => {
-  const search = query.trim().toLowerCase();
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   return resources.filter(resource =>
     (category === "all" || resource.category === category) &&
-    resource.title.toLowerCase().includes(search)
+    words.every(word => resource.title.toLowerCase().includes(word))
   );
 };

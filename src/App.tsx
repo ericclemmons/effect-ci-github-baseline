@@ -1,21 +1,12 @@
-import { increment, decrement, reset } from "./counter";
-import { useState } from "react";
-import { searchResources } from "./resources";
-import { greeting } from "./greeting";
+import { CounterPanel } from "./CounterPanel";
+import { GreetingPanel } from "./GreetingPanel";
+import { ResourcePanel } from "./ResourcePanel";
 import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0);
-  const [query, setQuery] = useState("");
-  const matches = searchResources(query);
-  const [name, setName] = useState("visitor");
-
-
-
-
   return (
     <>
       <section id="center">
@@ -24,18 +15,8 @@ function App() {
           <img src={reactLogo} className="framework" alt="React logo" />
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
-        <div>
-          <h1>{greeting(name)}</h1>
-          <label>Your name <input value={name} onChange={(event) => setName(event.target.value)} /></label>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button type="button" className="counter" onClick={() => setCount((count) => increment(count))}>
-          Count is {count}
-        </button>
-        <button type="button" className="counter" disabled={count === 0} onClick={() => setCount(decrement)}>Decrease</button>
-        <button type="button" className="counter" onClick={() => setCount(reset())}>Reset</button>
+        <GreetingPanel />
+        <CounterPanel />
 
       </section>
 
@@ -47,9 +28,7 @@ function App() {
             <use href="/icons.svg#documentation-icon"></use>
           </svg>
           <h2>Documentation</h2>
-          <label>Find documentation <input value={query} onChange={(event) => setQuery(event.target.value)} /></label>
-          {matches.length === 0 && <p role="status">No matching documentation.</p>}
-          <ul>{matches.map((resource) => <li key={resource.url}><a href={resource.url}>{resource.title}</a></li>)}</ul>
+          <ResourcePanel />
         </div>
         <div id="social">
           <svg className="icon" role="presentation" aria-hidden="true">

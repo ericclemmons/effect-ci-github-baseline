@@ -181,7 +181,10 @@ importers:
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
         specifier: 6.3.0
-        version: 6.3.0(vite@8.4.0)
+        version: 6.3.0(vite@8.4.0(yaml@2.9.1))
+      effect-ci:
+        specifier: 0.1.18
+        version: 0.1.18
       oxlint:
         specifier: latest
         version: 1.97.0
@@ -190,7 +193,7 @@ importers:
         version: 7.1.1-rc
       vite:
         specifier: 8.4.0
-        version: 8.4.0
+        version: 8.4.0(yaml@2.9.1)
 
 packages:
 
@@ -557,6 +560,10 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@vercel/detect-agent@1.2.7':
+    resolution: {integrity: sha512-5tWaC9V+u4SHcSMKBz9FQb3Dhl/1A2lQ6QqHovu8uQeb8dTyjEevpJMANm/uQEn/usYB63fpdjWYjkJ8/bGtjA==}
+    engines: {node: '>=14'}
+
   '@vitejs/plugin-react@6.3.0':
     resolution: {integrity: sha512-H9E955aVvD2F4zNHCw4eIZbIfF6xKldlh7MNu+hSU7xwQzh65lI/N+CJWqmfhi0PEjDXIt/H7T7J/4wU63KJiw==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -579,6 +586,25 @@ packages:
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
+
+  effect-ci@0.1.18:
+    resolution: {integrity: sha512-yXrUF4AMBN9xBocXQRLxyD/iDytgYl6jPdZ/XnVMkT4S3OtQ6A8gPY8rv5JtEUM56ImD57J7gAwbXBUN/pdLOA==}
+    engines: {node: '>=24'}
+    hasBin: true
+    peerDependencies:
+      esbuild: '>=0.28'
+      miniflare: '>=5.20260930.0-alpha'
+      vite-plus: '>=1.8.0'
+    peerDependenciesMeta:
+      esbuild:
+        optional: true
+      miniflare:
+        optional: true
+      vite-plus:
+        optional: true
+
+  effect@4.2.1:
+    resolution: {integrity: sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw==}
 
   fdir@6.5.0:
     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}
@@ -776,6 +802,11 @@ packages:
       yaml:
         optional: true
 
+  yaml@2.9.1:
+    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
+    engines: {node: '>= 14.6'}
+    hasBin: true
+
 snapshots:
 
   '@oxc-project/types@0.160.0': {}
@@ -960,14 +991,25 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.1-rc':
     optional: true
 
-  '@vitejs/plugin-react@6.3.0(vite@8.4.0)':
+  '@vercel/detect-agent@1.2.7': {}
+
+  '@vitejs/plugin-react@6.3.0(vite@8.4.0(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.0
+      vite: 8.4.0(yaml@2.9.1)
 
   csstype@3.2.4: {}
 
   detect-libc@2.1.2: {}
+
+  effect-ci@0.1.18:
+    dependencies:
+      '@vercel/detect-agent': 1.2.7
+      effect: 4.2.1
+      picomatch: 4.0.7
+      yaml: 2.9.1
+
+  effect@4.2.1: {}
 
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
@@ -1124,7 +1166,7 @@ snapshots:
       '@typescript/typescript-win32-arm64': 7.1.1-rc
       '@typescript/typescript-win32-x64': 7.1.1-rc
 
-  vite@8.4.0:
+  vite@8.4.0(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -1134,3 +1176,6 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
+      yaml: 2.9.1
+
+  yaml@2.9.1: {}

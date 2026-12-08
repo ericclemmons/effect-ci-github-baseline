@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - effect-ci@0.1.9 || 0.1.18

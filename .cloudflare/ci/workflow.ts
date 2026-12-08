@@ -1,9 +1,10 @@
 import * as CI from "effect-ci";
 const checkout = CI.action("checkout", function* () {
   const source = yield* CI.Source;
-  return () => source.checkout;
+  // Support the deployed host SDK and the published client SDK.
+  return () => typeof source.checkout === "function" ? source.checkout() : source.checkout;
 });
-// All arms share the same runner-owned dependency installation step.
+// Dependencies are installed by each backend before this workflow.
 const check = (name: string) => CI.check(name, function* () {
   const workspace = yield* checkout();
   return () => workspace.exec(`pnpm run ${name}`);

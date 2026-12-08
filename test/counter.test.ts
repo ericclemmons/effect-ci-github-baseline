@@ -9,7 +9,7 @@ test("counter defaults to steps of one", () => {
   assert.equal(decrement(0), 0);
 });
 
-for (const step of [1, 5, 10]) {
+for (const step of [1, 5, 10, 20]) {
   test(`counter increases and decreases by ${step}`, () => {
     assert.equal(increment(0, step), step);
     assert.equal(increment(4, step), 4 + step);

@@ -11,6 +11,7 @@ export function CounterPanel() {
           <option value={1}>1</option>
           <option value={5}>5</option>
           <option value={10}>10</option>
+          <option value={20}>20</option>
         </select>
       </label>
       <button type="button" className="counter" onClick={() => setCount((current) => increment(current, step))}>Count is {count}</button>

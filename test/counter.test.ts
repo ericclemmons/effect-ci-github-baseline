@@ -5,3 +5,6 @@ test("counter advances from zero and a positive value", () => { assert.equal(inc
 
 import { decrement } from "../src/counter.ts";
 test("decrement stops at zero", () => { assert.equal(decrement(4), 3); assert.equal(decrement(0), 0); });
+
+import { reset } from "../src/counter.ts";
+test("reset returns to the initial value", () => assert.equal(reset(), 0));

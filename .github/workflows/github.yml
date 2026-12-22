@@ -1,0 +1,17 @@
+name: GitHub Actions
+on: push
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - parallel:
+          - run: node check.mjs a
+          - run: node check.mjs b

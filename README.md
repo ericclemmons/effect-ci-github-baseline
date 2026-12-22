@@ -86,3 +86,4 @@ vp build
 
 `scripts/starter-example.test.ts` runs these from a copy outside the monorepo
 and asserts that `vp check` after `vp build` leaves `.cloudflare/output` in place.
+One more line.

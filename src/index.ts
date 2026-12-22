@@ -9,3 +9,4 @@ export default {
       : new Response("Hello from Cloudflare Workers")
   },
 } satisfies ExportedHandler
+// One changed line.

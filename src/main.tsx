@@ -8,3 +8,5 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>,
 );
+// Changed line 1.
+// Changed line 2.

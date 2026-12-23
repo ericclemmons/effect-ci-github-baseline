@@ -23,3 +23,4 @@ storefront.addEventListener("click", event => {
   document.querySelector("#total")!.textContent = `Cart: ${formatPrice(totalCents)}`
 })
 // Changed line 1.
+// Changed line 2.

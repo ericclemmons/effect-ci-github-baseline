@@ -5,5 +5,6 @@ catalog:
   vite-plus: 1.11.1
 minimumReleaseAgeExclude:
   - effect-ci
+  - "@vitejs/plugin-react@6.4.0"
 overrides:
   vite@*: "catalog:"

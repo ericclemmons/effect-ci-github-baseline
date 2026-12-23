@@ -1,0 +1,33 @@
+# Keep GitHub's triggers and PR checks; run the checks on your Effect CI host.
+# No GitHub App: the job pushes the commit to the host, the host runs it and
+# streams the run back, and `effect-ci push` exits 1 when a check failed.
+name: CI
+on:
+  pull_request:
+    branches: [life/keep-github/base-main]
+  push:
+    branches: [life/keep-github/base-main]
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  effect-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the host's repository needs the history, not a shallow tip
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # A PR checks out GitHub's merge commit, detached: name it gh/pr-<number>.
+      # This repository's base branch is the host's main, so the host's protected main gates it.
+      - run: git checkout -B "${{ github.event_name == 'pull_request' && format('gh/pr-{0}', github.event.pull_request.number) || 'main' }}"
+      - run: npx --yes effect-ci@0.1.309 push --format=text ${{ github.event_name == 'pull_request' && '--force' || '' }}
+        env:
+          EFFECT_CI_REMOTE_URL: ${{ secrets.EFFECT_CI_REMOTE_URL }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}

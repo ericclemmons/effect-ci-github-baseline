@@ -1,0 +1,5 @@
+{
+  "name": "turbo-ci",
+  "private": true,
+  "type": "module"
+}

@@ -104,3 +104,5 @@ Already have an app? [Run its package scripts](./examples/zero-config/README.md)
 ## Development
 
 [Repository wiring](./apps/docs/LABORATORY.md) · [Documentation authoring](./apps/docs/README.md) · [Effect validation](./scripts/README.md)
+
+One more line.

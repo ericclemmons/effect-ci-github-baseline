@@ -4624,3 +4624,5 @@ export const fromPackageJson = <M extends PackageManifest, Task extends string =
     }),
   }
 }
+// Changed line 1.
+// Changed line 2.

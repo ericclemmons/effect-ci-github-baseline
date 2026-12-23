@@ -1,2 +1,3 @@
 hello from a user-provided Dockerfile
 Line 1
+Line 2

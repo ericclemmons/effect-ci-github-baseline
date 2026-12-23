@@ -10,3 +10,4 @@ export default {
     return new Response(null, { status: 404 });
   },
 };
+// Changed line 6.

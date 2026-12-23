@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: printf prepared > prepared.txt
+      - run: printf ready > prepared.txt
         working-directory: app
       - uses: actions/upload-artifact@v7
         with:
@@ -28,4 +28,4 @@ jobs:
           name: prepared
           path: app
       - working-directory: app
-        run: test "$(cat prepared.txt)" = prepared && printf ${{ matrix.name }} > branch.txt && sleep 2 && test "$(cat branch.txt)" = ${{ matrix.name }}
+        run: test "$(cat prepared.txt)" = ready && printf ${{ matrix.name }} > branch.txt && sleep 2 && test "$(cat branch.txt)" = ${{ matrix.name }}

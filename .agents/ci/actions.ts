@@ -11,7 +11,7 @@ export const checkout = CI.step("checkout", function* () {
 export const prepare = CI.step("prepare", function* () {
   const workspace = yield* checkout
 
-  return yield* workspace.exec("printf prepared > prepared.txt")
+  return yield* workspace.exec("printf ready > prepared.txt")
 })
 
 const isolatedCheck = (name: "left" | "right") => CI.step(
@@ -20,7 +20,7 @@ const isolatedCheck = (name: "left" | "right") => CI.step(
     const workspace = yield* prepare
 
     return yield* workspace.exec(
-      `test "$(cat prepared.txt)" = prepared && printf ${name} > branch.txt && sleep 2 && test "$(cat branch.txt)" = ${name}`,
+      `test "$(cat prepared.txt)" = ready && printf ${name} > branch.txt && sleep 2 && test "$(cat branch.txt)" = ${name}`,
     )
   },
 )

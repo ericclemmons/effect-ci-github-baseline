@@ -110,3 +110,5 @@ Rosetta, which can't install fspy's seccomp filter. There `bun test` still runs
 and passes, but isn't cached (`not cached: could not install seccomp filter for
 /usr/local/bin/bun`). The `build` case
 passes there.
+
+One more line.

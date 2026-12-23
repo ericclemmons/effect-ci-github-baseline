@@ -12,3 +12,4 @@ assert.ok(Object.hasOwn(expected, key), `Unknown combination: ${key}`)
 assert.notEqual(process.env.FAIL_COMBINATION, key, "Intentional matrix failure")
 assert.equal(new Intl.NumberFormat(locale, { style: "currency", currency }).format(1234.5), expected[key])
 console.log(`PASS ${key}`)
+// One changed line.

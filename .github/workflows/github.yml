@@ -1,0 +1,28 @@
+name: GitHub Actions
+on:
+  pull_request:
+  push:
+    branches: ["life/vite-react-cloudflare/base-main"]
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: voidzero-dev/setup-vp@v1.23.1 # also installs
+        with:
+          node-version: 24
+          cache: true
+      - run: vp run lint
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: voidzero-dev/setup-vp@v1.23.1 # also installs
+        with:
+          node-version: 24
+          cache: true
+      - run: vp run build

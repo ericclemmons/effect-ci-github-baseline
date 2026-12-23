@@ -1,0 +1,5 @@
+{
+  "name": "traced-cache",
+  "private": true,
+  "type": "module"
+}

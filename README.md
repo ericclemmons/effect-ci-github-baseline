@@ -1,0 +1,98 @@
+# Test and deploy a Cloudflare Worker
+
+Lint, test and build one Worker on every branch. On `main`, deploy it too, then
+ask the live Worker whether it is healthy.
+
+```mermaid
+flowchart LR
+  step_install["install"]
+  step_build["build"]
+  step_deploy["deploy"]
+  step_lint["lint"]
+  step_test["test"]
+  step_smoke["smoke"]
+  step_install --> step_build
+  step_build --> step_deploy
+  step_install --> step_lint
+  step_install --> step_test
+  step_deploy --> step_smoke
+  step_lint -.-> step_smoke
+  step_test -.-> step_smoke
+```
+
+The snippets on this page come from this example's files. Our CI runs its checks
+and dry-runs the deploy; it has no token to deploy with.
+
+## Start with your Worker
+
+Use your existing Worker. This one serves a page and a health route:
+
+[`src/index.ts`](./src/index.ts "source")
+
+Its settings take the Worker's name from `package.json`:
+
+[`cloudflare.config.ts`](./cloudflare.config.ts "source")
+
+## Add package scripts
+
+CI calls the same package scripts that a conventional GitHub Actions job runs.
+The [tests](./test/worker.test.ts) import the Worker's `fetch` handler directly.
+
+[`package.json`](./package.json#json=scripts "source {5-6}")
+
+The one thing to edit by hand is the address in `smoke`: replace `your-subdomain`
+with your `workers.dev` subdomain. It starts with the `name` in `package.json`,
+which is also the Worker's name, so rename both together. `smoke` retries, because
+a new address can take a few seconds to answer.
+
+## Define the steps
+
+Create `.agents/ci.ts`. `lint`, `test` and `build` each start from
+`CI.workspace`: this run's checkout with dependencies installed.
+
+[`.agents/ci.ts`](./.agents/ci.ts#symbol=build "source")
+
+`deploy` asks for the build, and `smoke` asks for the deploy, so each gets the
+files of the one before it. Only the deploy command sees the token:
+
+[`.agents/ci.ts`](./.agents/ci.ts#symbol=deploy "source {2-3}")
+
+[`.agents/ci.ts`](./.agents/ci.ts#symbol=smoke "source {2}")
+
+## Define the workflow
+
+`release` starts the deploy after lint and the tests pass:
+
+[`.agents/ci.ts`](./.agents/ci.ts#symbol=release "source")
+
+Only a push to `main` releases. Branches, pull requests, the merge queue and the
+nightly run check without deploying:
+
+[`.agents/ci.ts`](./.agents/ci.ts#symbol=default "source {3}")
+
+## Run it
+
+On a branch, this lints, tests and builds:
+
+```sh
+effect-ci run
+```
+
+## Deploy it from your host
+
+Let [your host](../../apps/effect-ci/SELF-HOST.md) deploy from `main`. It makes a
+short-lived token for each run, so you never copy one:
+
+```sh
+ci setup --deploy-from-main
+git push
+```
+
+`build`, `deploy` and `smoke` then share one Container; `lint` and `test` each
+get their own.
+
+## Compare with GitHub Actions
+
+The same pipeline as one GitHub Actions job:
+
+[GitHub Actions comparison](./.github/workflows/github.yml#L12-L28 "source")

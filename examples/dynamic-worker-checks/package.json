@@ -1,0 +1,27 @@
+{
+  "name": "effect-ci-dynamic-worker-checks-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test:vitest-compatibility": "node --test src/vitest-compatibility.test.mjs"
+  },
+  "dependencies": {
+    "effect-ci": "latest",
+    "@effect-ci/cloudflare-dynamic-worker": "workspace:*",
+    "@effect-ci/source-tools": "workspace:*",
+    "effect": "4.2.1",
+    "prettier": "3.6.2"
+  },
+  "devDependencies": {
+    "@vitest/expect": "5.0.3",
+    "@cloudflare/vite-plugin": "2.0.0-rc.9",
+    "@cloudflare/workers-types": "5.20261001.1",
+    "@types/node": "^26.6.3",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:",
+    "cf": "1.0.0-rc.7",
+    "vite": "^7.1.12"
+  }
+}

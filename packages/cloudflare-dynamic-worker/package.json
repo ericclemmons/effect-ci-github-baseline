@@ -1,0 +1,21 @@
+{
+  "name": "@effect-ci/cloudflare-dynamic-worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": ["src/**/*.ts", "!src/**/*.test.ts"],
+  "exports": { ".": "./src/index.ts", "./project": "./src/project-checks.ts", "./tests": "./src/project-tests.ts", "./test-service": "./src/test-service.ts", "./project-service": "./src/project-service.ts", "./local": "./src/local.ts" },
+  "scripts": { "check": "tsc --noEmit" },
+  "dependencies": {
+    "@cloudflare/worker-bundler": "0.2.4",
+    "@effect-ci/source-tools": "workspace:*",
+    "effect": "4.2.1",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20260930.0-alpha"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261001.1",
+    "@types/node": "^26.6.3",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,4 @@
+[toolchain]
+# The Rust that vite-task builds fspy with: its preload library needs `-Z bindeps`.
+channel = "nightly-2026-12-15"
+profile = "minimal"

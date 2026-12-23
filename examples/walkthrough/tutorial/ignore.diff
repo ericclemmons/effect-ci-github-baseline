@@ -1,0 +1,12 @@
+--- a/.gitignore
++++ b/.gitignore
+@@ -27,3 +27,9 @@ dist-ssr
+ .env
+ .env.*
+ !.env.example
++
++# cf build output and local publication
++.cloudflare/output/
++.cloudflare/state/
++.cloudflare/types/
++.effect-ci/

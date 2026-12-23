@@ -1,0 +1,14 @@
+{
+  "name": "effect-ci-source-providers-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "effect-ci": "latest",
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "typescript": "7.1.1-rc"
+  }
+}

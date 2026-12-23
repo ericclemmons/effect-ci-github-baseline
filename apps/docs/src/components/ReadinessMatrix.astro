@@ -1,0 +1,123 @@
+---
+import { features, environments, exampleFiles, checkApp, checkNames, products } from "../compatibility.mjs"
+import { join, posix } from "node:path"
+import { existsSync, readFileSync } from "node:fs"
+import { getCollection } from "astro:content"
+import { documentationId, href, repository } from "../repository.mjs"
+import coverage from "../../../../examples/COVERAGE.md?raw"
+import { cellResult, hostedResult, validateHosted, validateSnapshot } from "../readiness.mjs"
+import readiness from "../../.cloudflare/state/readiness.json"
+import { Code } from "./ui/code"
+import { TabItem, Tabs } from "./ui/tabs"
+// import.meta.glob skips dot-directories, so read implementation sources directly.
+const root = [process.cwd(), join(process.cwd(), "../..")].find(dir => existsSync(join(dir, "examples/COVERAGE.md")))!
+const paths = exampleFiles(root)
+const sources = Object.fromEntries(paths.map(path => {
+  const code = readFileSync(join(root, path), "utf8").trimEnd()
+  // An empty workflow marker selects script discovery. Show the scripts it runs.
+  const manifest = join(root, posix.dirname(path), "../package.json")
+  if (path.endsWith("/.agents/ci.ts") && !code && existsSync(manifest))
+    return [path, { label: "package.json", code: readFileSync(manifest, "utf8").trimEnd() }]
+  return [path, { label: posix.basename(path), code }]
+}))
+const docs = new Set((await getCollection("docs")).map(page => page.id))
+const groups = features(coverage, paths)
+function featureHref(link) {
+  const [path, fragment] = link.split("#")
+  const source = posix.normalize(`examples/${path}`)
+  const id = documentationId(source.endsWith(".md") ? source : `${source}/README.md`)
+  if (!docs.has(id)) throw new Error(`Missing feature documentation: ${link}`)
+  return href(id) + (fragment ? `#${fragment}` : "")
+}
+const snapshot = validateSnapshot(readiness)
+// Hosted evidence comes from recipe runs on the Effect CI host, not GitHub checks.
+const hostedFile = join(root, "apps/docs/.cloudflare/state/hosted.json")
+const hosted = validateHosted(existsSync(hostedFile) ? JSON.parse(readFileSync(hostedFile, "utf8")) : null)
+const results = groups.map(group => ({ ...group, id: group.title.toLowerCase().replaceAll(" ", "-"), rows: group.rows.map(row => ({ ...row,
+  results: row.cells.map((applicable, index) => !applicable ? undefined :
+    environments[index] === "Effect CI on Cloudflare" ? hostedResult(hosted, row.recipe) :
+    cellResult(snapshot, checkNames(row.recipe, environments[index]), checkApp(environments[index]))),
+})) }))
+const utc = (date) => new Date(date).toISOString().replace("T", " ").replace(/\.\d+Z$/, " UTC")
+const language = (path) => path.endsWith(".json") ? "json" : /\.ya?ml$/.test(path) ? "yaml" : "ts"
+const environmentLabels = ["Workflow run", "Local", "On GitHub Actions", "Hosted"]
+---
+<section id="readiness-title" class="readiness" aria-label="Feature readiness" data-readiness>
+  <nav aria-label="Feature goals">
+    {results.map(group => <a href={`#${group.id}`}>{group.title}</a>)}
+  </nav>
+  <div class="features" aria-label="Feature compatibility on main, grouped by goal">
+    <div class="feature-head" aria-hidden="true">
+      {products.map(product => <span class="head-product">{product.label}</span>)}
+    </div>
+    {results.map(group => <>
+      <h2 id={group.id}>{group.title}</h2>
+      {group.rows.map(row => <details class="feature" data-recipe={row.recipe} id={row.recipe}>
+        <summary>
+          <span class="feature-title">
+            <a href={featureHref(row.link)}>{row.title}</a>
+          </span>
+          {products.map(product => <span class="cell"><span class="sr-only">{product.label}: </span>{row.answers[product.id]}</span>)}
+        </summary>
+        <div class="compare" data-pagefind-ignore>
+          {products.map(product => <div class="implementation" data-product={product.id}>
+            <div class="implementation-head">
+              <strong>{product.label}</strong>
+              {row.results.map((result, index) => (index === 0) === (product.id === "github") && result &&
+                <a href={result.href} title={result.state} aria-label={`${row.title} · ${environments[index]}: ${result.state}`}>
+                  {result.passing ? "🟢" : result.failing ? "🔴" : "—"} {environmentLabels[index]}
+                  {environmentLabels[index] === "Hosted" && result.reported && <> · <time datetime={hosted.fetchedAt}>{utc(hosted.fetchedAt).slice(0, 10)}</time></>}
+                </a>)}
+            </div>
+            <Tabs class="source-tabs">
+              {row.files[product.id].map(path => sources[`examples/${row.recipe}/${path}`]).map(({ label, code }) => <TabItem label={label}>
+                <div class="source">
+                  <Code code={code} lang={language(label)} />
+                </div>
+              </TabItem>)}
+            </Tabs>
+          </div>)}
+        </div>
+      </details>)}
+    </>)}
+  </div>
+  <p>GitHub: <a href={`${repository}/commit/${snapshot.sha}`}>{snapshot.sha.slice(0, 7)} · {snapshot.total_count} completed checks</a> · <time datetime={snapshot.fetchedAt}>{utc(snapshot.fetchedAt)}</time>.
+    Hosted: {hosted ? <><a href={`${repository}/commit/${hosted.sha}`}>{hosted.sha.slice(0, 7)}</a> · <time datetime={hosted.fetchedAt}>{utc(hosted.fetchedAt)}</time></> : "not collected"}.</p>
+</section>
+<style>
+  :global(#main-content > div:has([data-readiness])) { max-width: min(100%, 110rem); }
+  .readiness { margin-bottom: 2.5rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1rem; font-size: .875rem; }
+  .features h2 { margin: .5rem 0 0; scroll-margin-top: calc(var(--nb-header-height, 3.5rem) + 7rem); font-size: 1.125rem; font-weight: 600; padding: 1rem .3rem .5rem; border-bottom: 1px solid var(--nb-border); }
+  p { margin: .6rem 0; }
+  a { color: var(--nb-brand); }
+  .features, p { font-size: .875rem; }
+  .feature-head, summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem 1rem; padding: .8rem .5rem; }
+  .feature-head { position: sticky; top: var(--nb-header-height, 3.5rem); z-index: 2; background: var(--nb-background, var(--color-background)); border-bottom: 1px solid var(--nb-border); font-weight: 600; }
+  .feature { border-bottom: 1px solid var(--nb-border); scroll-margin-top: 8rem; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: color-mix(in srgb, var(--nb-border) 35%, transparent); }
+  .feature-title { grid-column: 1 / -1; display: flex; gap: .45rem; }
+  .feature-title a { justify-self: start; font-weight: 500; }
+  .feature-title::before { content: "▸"; color: var(--nb-muted-foreground); transition: transform .15s; }
+  .feature[open] .feature-title::before { transform: rotate(90deg); }
+  .cell { overflow-wrap: anywhere; line-height: 1.5; }
+
+  .compare { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0 0 .75rem; background: var(--nb-border); border: 1px solid var(--nb-border); }
+  .compare::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 2px 4px rgb(0 0 0 / .05); }
+  .implementation { min-width: 0; display: flex; flex-direction: column; background: var(--nb-card); }
+  .implementation-head { display: flex; flex-wrap: wrap; gap: .5rem; padding: .5rem .75rem; font-size: .8125rem; }
+  .implementation :global([data-nb-tabs]) { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .implementation :global([data-nb-tabs-list]) { padding-inline: .25rem; }
+  .implementation :global([data-nb-tabs] > .mt-3) { flex: 1; display: flex; flex-direction: column; margin-top: 0; }
+  .implementation :global([data-nb-tabs-content]:not([hidden])) { flex: 1; display: flex; flex-direction: column; }
+  .source { flex: 1; display: flex; flex-direction: column; }
+  .source :global(figure) { flex: 1; display: flex; flex-direction: column; margin: 0; border: 0; border-radius: 0; background: transparent; }
+  .source :global(pre) { flex: 1; max-height: 32rem; overflow: auto; font-size: .75rem; line-height: 1.5; margin: 0; border: 0; border-radius: 0; }
+  .source :global(pre .line) { display: inline; }
+  .source :global(.nb-code-figure::before) { display: none; }
+  @media (max-width: 48rem) {
+    .compare { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

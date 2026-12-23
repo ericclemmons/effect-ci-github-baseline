@@ -1,0 +1,16 @@
+import * as Cloudflare from "@effect-ci/cloudflare"
+
+import workflow from "../.agents/ci.ts"
+
+export { WorkspaceContainer } from "@effect-ci/cloudflare"
+
+export default {
+  fetch() {
+    return new Response("Effect CI snapshot fan-out example")
+  },
+}
+
+export const EffectCIWorkflow = Cloudflare.workflowEntrypoint(workflow, {
+  root: "examples/snapshot-fanout",
+  reuseWorkspace: false,
+})

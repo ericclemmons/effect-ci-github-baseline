@@ -1,0 +1,20 @@
+{
+  "name": "effect-ci-dynamic-project-checks-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "tsc --noEmit" },
+  "dependencies": {
+    "effect-ci": "latest",
+    "@effect-ci/cloudflare-dynamic-worker": "workspace:*",
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0-rc.9",
+    "@cloudflare/workers-types": "5.20261001.1",
+    "@types/node": "^26.6.3",
+    "typescript": "catalog:",
+    "cf": "1.0.0-rc.7",
+    "vite": "^7.1.12"
+  }
+}

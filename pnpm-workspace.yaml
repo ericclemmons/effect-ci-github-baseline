@@ -1,0 +1,51 @@
+packages:
+  - apps/*
+  - apps/effect-ci/verification/*
+  - test/apps/*
+  - test/fixtures/*
+  - packages/*
+  - examples/*
+  # A standalone starter scaffolded with tiged; no lockfile, so it installs the latest effect-ci.
+  - "!examples/vite-react-cloudflare"
+  - examples/ordered-deploy/apps/*
+  - examples/vite-plus-cache/app
+  - examples/supersede-by-inputs/worker
+
+catalog:
+  typescript: 7.1.1-rc
+  vite-plus: 1.11.1
+
+allowBuilds:
+  "@google/genai": false
+  core-js-pure: false
+  esbuild: true
+  msgpackr-extract: false
+  protobufjs: false
+  workerd: true
+
+minimumReleaseAgeExclude:
+  - "@cloudflare/workers-types@5.20261001.1"
+  - miniflare@5.20260926.1-alpha || 5.20260930.0-alpha
+  - "@cloudflare/workerd-darwin-64@1.20260930.2"
+  - "@cloudflare/workerd-darwin-arm64@1.20260930.2"
+  - "@cloudflare/workerd-linux-64@1.20260930.2"
+  - "@cloudflare/workerd-linux-arm64@1.20260930.2"
+  - "@cloudflare/workerd-windows-64@1.20260930.2"
+  - workerd@1.20260930.2
+  - "@cloudflare/artifacts@0.1.0"
+  - "@cloudflare/kumo@2.22.0"
+  - tla@0.0.24
+
+# One workerd (each version is ~280 MB of binaries) and the miniflare that pins it: six
+# copies made node_modules ~3.9 GB, over the host's installed-workspace snapshot limit.
+# The beta cf and Vite plugin that Flue 2.2.2 needs import getNodeCompat, which 5.20261201 dropped. The
+# versions everything else uses need 5.20261201 (resolveLocalBindings), so only the betas get the older one.
+overrides:
+  # Its optional peer, for parts we do not use: with it, examples resolve a second copy of alchemy.
+  "@effect/platform-cloudflare>@alchemy.run/cloudflare": "-"
+  "@cloudflare/vite-plugin@2.0.0-beta.sha-52b0dc0e9>miniflare": 5.20261023.1-beta
+  "cf@1.0.0-beta.12>miniflare": 5.20261023.1-beta
+  miniflare: 5.20261201.0-beta
+  workerd: 1.20261201.1
+  # The examples install effect-ci as a user does. Here it's the SDK's source, so they run and type-check without a build.
+  effect-ci: link:packages/ci

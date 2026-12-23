@@ -1,0 +1,22 @@
+[package]
+name = "effect-ci-trace"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Standalone: not part of any Cargo workspace.
+[workspace]
+exclude = ["target"]
+
+[dependencies]
+# fspy isn't published, and ours has fspy.patch on it: build.sh puts it here.
+fspy = { path = "target/vite-task/crates/fspy" }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt", "fs", "process", "io-util", "io-std", "signal", "time"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[profile.release]
+strip = true
+

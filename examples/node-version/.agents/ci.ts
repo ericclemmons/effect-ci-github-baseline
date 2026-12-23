@@ -1,0 +1,13 @@
+import * as CI from "effect-ci"
+import * as LocalContainer from "@effect-ci/local-container"
+
+import { test } from "./ci/actions.ts"
+
+export default CI.on(["Push", "PullRequest", "MergeQueue"], test)
+
+export const local = ({ root }: { readonly root: string }) => LocalContainer.makeRunner({
+  image: "ghcr.io/jdx/mise:2026.9.11-debian",
+  root,
+})
+
+export { test }

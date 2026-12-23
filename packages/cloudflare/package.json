@@ -1,0 +1,49 @@
+{
+  "name": "@effect-ci/cloudflare",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schedule": "./src/schedule.ts",
+    "./container-meter": "./src/container-meter.ts",
+    "./shared-key": "./src/shared-key.ts",
+    "./artifacts-source": "./src/artifacts-source.ts",
+    "./r2-source": "./src/r2-source.ts",
+    "./snapshot-deployment": "./src/snapshot-deployment.ts",
+    "./output-manifest": "./src/output-manifest.ts",
+    "./durable-source": "./src/durable-source.ts",
+    "./check-cache": "./src/check-cache.ts",
+    "./credential-proxy": "./src/credential-proxy.ts",
+    "./check-evidence": "./src/check-evidence.ts",
+    "./runner-check-receipt": "./src/runner-check-receipt.ts",
+    "./runner-step-result": "./src/runner-step-result.ts",
+    "./execution-receipt": "./src/execution-receipt.ts",
+    "./execution-journal": "./src/execution-journal.ts",
+    "./demo-site": "./src/demo-site.ts",
+    "./demo-candidate": "./src/demo-candidate.ts",
+    "./reviewed-release": "./src/reviewed-release.ts",
+    "./node-syntax-check": "./src/node-syntax-check.ts",
+    "./node-syntax-signer": "./src/node-syntax-signer.ts",
+    "./demo-test-check": "./src/demo-test-check.ts",
+    "./demo-test-signer": "./src/demo-test-signer.ts",
+    "./git-checkout-proxy": "./src/git-checkout-proxy.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test:oracles": "vitest run --config vitest.oracle.config.ts"
+  },
+  "dependencies": {
+    "@effect-ci/ci": "workspace:*",
+    "@effect/platform-cloudflare": "4.2.1",
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261001.1",
+    "@tanstack/oracles": "^0.0.1",
+    "@types/node": "^26.6.3",
+    "fast-check": "^4.11.0",
+    "typescript": "catalog:",
+    "vitest": "^4.1.12"
+  }
+}

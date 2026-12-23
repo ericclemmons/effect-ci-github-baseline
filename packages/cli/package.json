@@ -1,0 +1,37 @@
+{
+  "name": "@effect-ci/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "src/**/*.ts",
+    "!src/**/*.test.ts",
+    "!src/**/*.oracle.ts"
+  ],
+  "bin": {
+    "ci": "./src/effect-ci.ts",
+    "effect-ci": "./src/effect-ci.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "check": "tsc --noEmit",
+    "test": "node --test src/*.test.ts",
+    "test:oracles": "vitest run --config vitest.oracle.config.ts"
+  },
+  "dependencies": {
+    "@babel/parser": "8.0.7",
+    "@babel/traverse": "8.0.7",
+    "@effect-ci/ci": "workspace:*",
+    "@effect-ci/cloudflare-dynamic-worker": "workspace:*",
+    "@vercel/detect-agent": "1.2.5",
+    "effect": "~4.2.1",
+    "@effect-ci/app": "workspace:*"
+  },
+  "devDependencies": {
+    "@tanstack/oracles": "^0.0.1",
+    "@types/node": "^26.6.3",
+    "fast-check": "^4.11.0",
+    "typescript": "catalog:",
+    "vitest": "^4.1.12"
+  }
+}

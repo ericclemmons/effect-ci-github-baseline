@@ -1,0 +1,20 @@
+--- a/.agents/ci.ts
++++ b/.agents/ci.ts
+@@ -5,4 +5,16 @@
+   return yield* workspace.exec("pnpm build");
+ });
+ 
+-export default CI.on(["Push", "MergeQueue"], build);
++function* checks() {
++  const source = yield* CI.Source;
++  const changes = yield* source.changes();
++  if (
++    changes.status === "known" &&
++    changes.paths.length > 0 &&
++    changes.paths.every((path) => path.endsWith(".md"))
++  )
++    return;
++  return yield* build;
++}
++
++export default CI.on(["Push", "MergeQueue"], checks);

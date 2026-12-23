@@ -1,0 +1,35 @@
+import assert from "node:assert/strict"
+import test from "node:test"
+import * as CI from "./index.ts"
+
+test("sequential yields add no dependency between independent actions", async () => {
+  const install = CI.step<void>("install", function* () {})
+  const lint = CI.step("lint", function* () {
+    yield* install
+    
+  })
+  const build = CI.step<string>("build", function* () {
+    yield* install
+    return "output"
+  })
+  const deploy = CI.step<void>("deploy", function* () {
+    yield* build
+    
+  })
+  const workflow = CI.workflow("parallel-read", function* () {
+    yield* lint
+    yield* build
+    assert.equal(yield* build, "output")
+    return yield* deploy
+  })
+  const dependencies = async (mode: "plan" | "execute") => Object.fromEntries((await CI.runPromise(workflow, { mode, output: "silent" }))
+    .plan.nodes.map(node => [node.id, [...node.dependencies].sort()]))
+  for (const mode of ["plan", "execute"] as const) {
+    assert.deepEqual(await dependencies(mode), {
+      install: [],
+      lint: ["install"],
+      build: ["install"],
+      deploy: ["build"],
+    })
+  }
+})

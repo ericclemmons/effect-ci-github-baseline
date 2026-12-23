@@ -1,0 +1,15 @@
+name: Effect CI on GitHub
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  ci:
+    uses: ./.github/workflows/effect-ci.yml
+    with:
+      workflow: examples/workers-deploy/.agents/ci.ts
+    secrets: inherit

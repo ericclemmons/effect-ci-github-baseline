@@ -1,0 +1,100 @@
+---
+import LandingHero from "../components/landing/LandingHero.astro";
+import LandingBody from "../components/landing/LandingBody.astro";
+import LandingEnd from "../components/landing/LandingEnd.astro";
+import ReadinessMatrix from "../components/ReadinessMatrix.astro";
+import DocsLayout from "../layouts/DocsLayout.astro";
+import {
+  getDocsStaticPaths,
+  getDocsPage,
+  getRouteFlags,
+  getSidebar,
+  getPrevNext,
+  getBreadcrumbs,
+  getLastUpdated,
+  getTOC,
+  stripBase,
+} from "@cloudflare/nimbus-docs/runtime";
+import { components } from "../components";
+
+export const getStaticPaths = getDocsStaticPaths;
+
+const page = await getDocsPage(Astro);
+if (page instanceof Response) return page;
+const { entry, Content, headings, markdownUrl, ogImageUrl } = page;
+
+const currentSlug = stripBase(Astro.url.pathname, import.meta.env.BASE_URL).replace(/\/$/, "") || "/";
+
+const { sidebar: sidebarOn, tableOfContents: tocOn } = await getRouteFlags(entry);
+
+const sidebar = sidebarOn
+  ? await getSidebar(currentSlug, { collection: entry.collection })
+  : false;
+const prevNext = await getPrevNext(currentSlug, {
+  sidebarTree: sidebar === false ? [] : sidebar,
+  overrides: { prev: entry.data.prev, next: entry.data.next },
+});
+// Pass `collection` so versioned pages (docs-<v>) get version-prefixed
+// breadcrumb hrefs — parity with the getSidebar call above.
+const breadcrumbs = await getBreadcrumbs(currentSlug, { collection: entry.collection });
+const editUrl = entry.data.sourceUrl;
+// Frontmatter wins; git is the fallback.
+const lastUpdated = entry.data.lastUpdated ??
+  await getLastUpdated(entry);
+// `tocOn` already implies `tableOfContents !== false`, but TS can't carry
+// that boolean narrowing to the value here — re-check it so `getTOC` only
+// ever sees its options object (or undefined), never `false`.
+const tocConfig = entry.data.tableOfContents;
+const pageHeadings = entry.id === "examples/features"
+  ? [{ depth: 2, slug: "readiness-title", text: "Is Effect CI ready yet?" }, ...headings]
+  : headings;
+// The features comparison needs the full width for side-by-side code.
+const toc = tocOn && tocConfig !== false && entry.id !== "examples/features" ? getTOC(pageHeadings, tocConfig) : false;
+const socialImage = entry.data.socialImage ?? ogImageUrl;
+---
+
+<DocsLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  sidebar={sidebar}
+  headings={toc}
+  breadcrumbs={breadcrumbs}
+  prevNext={prevNext}
+  mode={entry.data.mode}
+  banner={entry.data.banner}
+  head={entry.data.head}
+  searchable={entry.data.searchable}
+  noindex={entry.data.noindex}
+  markdownUrl={markdownUrl}
+  socialImage={socialImage}
+  lastUpdated={lastUpdated}
+  editUrl={editUrl}
+  draft={entry.data.draft}
+  audience={entry.data.audience}
+  collection={entry.collection}
+  entryId={entry.id}
+>
+  {/* The homepage is a landing page: the payoff, then one comparison
+      per feature, each with its proof running. The docs sit behind it. */}
+  {entry.id === "index" && <div class="landing">
+    <LandingHero />
+    <LandingBody />
+    <LandingEnd />
+  </div>}
+  {entry.id !== "index" && <Content components={components} />}
+  {entry.id === "examples/features" && <ReadinessMatrix />}
+</DocsLayout>
+
+<style is:global>
+  .landing { max-width: 1180px; margin: 0 auto; padding: 0 24px 4rem; }
+  .landing > .docs-content { margin-top: 2.5rem; }
+  .landing table { display: block; max-width: 100%; overflow-x: auto; }
+  .landing figure, .landing pre { max-width: 100%; min-width: 0; }
+  @media (max-width: 640px) { .landing { padding: 0 16px 3rem; } }
+</style>
+
+<script>
+  import "../components/landing/play.client";
+  // Markdown pages draw tab groups from fences (codeTabs in src/repository.mjs).
+  import "../components/ui/tabs/tabs.client";
+</script>

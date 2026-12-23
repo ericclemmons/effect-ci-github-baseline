@@ -1,0 +1,27 @@
+name: GitHub Actions
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: ${{ matrix.check }}${{ matrix.optional && ' (optional)' || '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: lint
+            optional: false
+          - check: format
+            optional: true
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm run ${{ matrix.check }}
+        continue-on-error: ${{ matrix.optional }}

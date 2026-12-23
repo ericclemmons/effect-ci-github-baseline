@@ -1,0 +1,22 @@
+node_modules/
+.pnpm-store/
+**/.effect-ci/cache/
+examples/conditional-deploy/.effect-ci/deployments/
+examples/deploy-changed-output/.effect-ci/deployments/
+**/.cloudflare/types/
+**/.cloudflare/output/
+**/.cloudflare/state/
+dist/
+.nimbus/
+.DS_Store
+*.tsbuildinfo
+.standalone-runtime/
+.standalone-runtime-build-*/
+.secrets.env
+.env.local
+
+# @tanstack/oracles gap-check scratch
+.oracle-gaps-*/
+
+# Alchemy infrastructure state (contains encrypted credentials)
+.alchemy/

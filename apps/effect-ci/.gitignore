@@ -1,0 +1,11 @@
+.secrets.env
+.deploy.env
+
+.env.production
+.env.production.local
+access/*.json
+!access/*.example.json
+
+repo-browser/dist/
+src/plan-sdk.generated.ts
+src/ts-strip.generated.js

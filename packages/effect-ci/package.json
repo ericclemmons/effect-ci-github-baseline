@@ -1,0 +1,135 @@
+{
+  "name": "effect-ci",
+  "version": "0.1.312",
+  "description": "Effect CI: typed CI workflows you run locally, in agents, or on your own Cloudflare host",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ericclemmons/effect-ci.git",
+    "directory": "packages/effect-ci"
+  },
+  "bin": {
+    "ci": "./dist/effect-ci.js",
+    "effect-ci": "./dist/effect-ci.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./internal": {
+      "types": "./dist/types/internal.d.ts",
+      "default": "./dist/internal.js"
+    },
+    "./command-diagnostics": {
+      "types": "./dist/types/command-diagnostics.d.ts",
+      "default": "./dist/command-diagnostics.js"
+    },
+    "./directory-deployment": {
+      "types": "./dist/types/directory-deployment.d.ts",
+      "default": "./dist/directory-deployment.js"
+    },
+    "./source-changes": {
+      "types": "./dist/types/source-changes.d.ts",
+      "default": "./dist/source-changes.js"
+    },
+    "./source-schemas": {
+      "types": "./dist/types/source-schemas.d.ts",
+      "default": "./dist/source-schemas.js"
+    },
+    "./task-cache": {
+      "types": "./dist/types/task-cache.d.ts",
+      "default": "./dist/task-cache.js"
+    },
+    "./paths": {
+      "types": "./dist/types/paths.d.ts",
+      "default": "./dist/paths.js"
+    },
+    "./vite-plus": {
+      "types": "./dist/types/vite-plus.d.ts",
+      "default": "./dist/vite-plus.js"
+    },
+    "./input-evidence": {
+      "types": "./dist/types/input-evidence.d.ts",
+      "default": "./dist/input-evidence.js"
+    },
+    "./package.json": "./package.json",
+    "./slack": {
+      "types": "./dist/types/slack.d.ts",
+      "default": "./dist/slack.js"
+    },
+    "./discord": {
+      "types": "./dist/types/discord.d.ts",
+      "default": "./dist/discord.js"
+    },
+    "./ntfy": {
+      "types": "./dist/types/ntfy.d.ts",
+      "default": "./dist/ntfy.js"
+    },
+    "./google-chat": {
+      "types": "./dist/types/google-chat.d.ts",
+      "default": "./dist/google-chat.js"
+    }
+  },
+  "files": [
+    "dist",
+    "host",
+    "trace",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node build.ts",
+    "check": "tsc --noEmit && node build.ts && node --test package.test.ts",
+    "prepack": "node build.ts",
+    "test:setup": "SETUP_CODE=\"$PWD/dist/host-setup.js\" node --test ../../apps/effect-ci/src/host-ownership.test.ts ../../apps/effect-ci/src/host-project.test.ts ../../apps/effect-ci/src/host-proof.test.ts ../../apps/effect-ci/src/host-record.test.ts ../../apps/effect-ci/src/host-state-store.test.ts ../../apps/effect-ci/src/host-stopped.test.ts ../../apps/effect-ci/src/host-teardown.test.ts ../../apps/effect-ci/src/host-teardown-apps.test.ts ../../apps/effect-ci/src/host-updates.test.ts ../../apps/effect-ci/src/kept-settings.test.ts"
+  },
+  "dependencies": {
+    "@babel/parser": "8.0.7",
+    "@babel/traverse": "8.0.7",
+    "@vercel/detect-agent": "^1.2.5",
+    "effect": "^4.2.1",
+    "undici": "7.30.2"
+  },
+  "peerDependencies": {
+    "esbuild": ">=0.28",
+    "miniflare": ">=5.20260930.0-alpha",
+    "vite-plus": ">=1.8.0"
+  },
+  "peerDependenciesMeta": {
+    "esbuild": {
+      "optional": true
+    },
+    "miniflare": {
+      "optional": true
+    },
+    "vite-plus": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@alchemy.run/github": "2.0.0-beta.88",
+    "@cloudflare/workers-auth": "0.19.4",
+    "@distilled.cloud/cloudflare": "1.0.0-rc.23",
+    "@effect-ci/app": "workspace:*",
+    "@effect-ci/ci": "workspace:*",
+    "@effect-ci/cli": "workspace:*",
+    "@effect-ci/cloudflare-dynamic-worker": "workspace:*",
+    "@effect/platform-node": "~4.2.1",
+    "@types/node": "^26.6.3",
+    "alchemy": "2.0.0-beta.88",
+    "esbuild": "0.28.2",
+    "jose": "6.2.12",
+    "picomatch": "^4.0.7",
+    "typescript": "catalog:",
+    "yaml": "^2.9.1"
+  }
+}

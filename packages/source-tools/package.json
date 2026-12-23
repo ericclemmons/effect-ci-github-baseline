@@ -1,0 +1,11 @@
+{
+  "name": "@effect-ci/source-tools",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": ["src/**/*.ts", "!src/**/*.test.ts"],
+  "exports": { ".": "./src/index.ts", "./format-recovery": "./src/format-recovery.ts" },
+  "scripts": { "check": "tsc --noEmit", "test": "node --test src/*.test.ts" },
+  "dependencies": { "effect": "4.2.1", "prettier": "3.6.2" },
+  "devDependencies": { "@types/node": "^26.6.3", "typescript": "catalog:" }
+}

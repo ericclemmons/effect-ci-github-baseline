@@ -1,0 +1,88 @@
+import * as CI from "@effect-ci/ci";
+import type * as Effect from "effect/Effect";
+
+type DemoServices = Effect.Services<ReturnType<CI.Workspace["readFile"]>> | CI.Approval;
+
+/** The destination is supplied by the local or trusted hosted adapter, never
+ * by incoming source. Project commands receive no publication credential. */
+export interface DemoDelivery<Receipt> {
+  readonly install?: boolean;
+  /** Trusted hosted source enrollment, before any package or project script runs. */
+  readonly beforeInstall?: (workspace: CI.Workspace) => Effect.Effect<void, unknown, DemoServices>;
+  /** A trusted host can attest a direct test task rather than a local task-cache hit. */
+  readonly testCommand?: string;
+  readonly publishStep: string;
+  readonly publish: (workspace: CI.Workspace) => Effect.Effect<Receipt, unknown, DemoServices>;
+  readonly release?: (receipt: Receipt) => Effect.Effect<unknown, unknown, DemoServices>;
+}
+
+/** One authored graph for local output comparison and the hosted showcase. */
+export function createDemoProgram<Receipt>(delivery: DemoDelivery<Receipt>) {
+  const checkout = CI.step("checkout", function* () {
+    const source = yield* CI.Source;
+    return yield* source.checkout();
+  });
+  const install = CI.step("install", function* () {
+    const workspace = yield* checkout;
+    if (delivery.beforeInstall) yield* delivery.beforeInstall(workspace);
+    return yield* workspace.exec("pnpm install --frozen-lockfile");
+  });
+  const prepared = () => (delivery.install ? install : checkout);
+  const lint = CI.step("lint", function* () {
+    const source = yield* CI.Source;
+    if (yield* source.changed(["**/*.ts", "package.json", "pnpm-lock.yaml"])) {
+      yield* (yield* prepared()).exec("pnpm lint");
+    }
+  });
+  const test = CI.step("test", function* () {
+    const workspace = yield* prepared();
+    yield* workspace.exec(delivery.testCommand ?? "pnpm test");
+  });
+  function* validate() {
+    yield* lint;
+    yield* test;
+  }
+  const build = CI.step("build", function* () {
+    yield* validate();
+    const workspace = yield* prepared();
+    return yield* workspace.exec("pnpm build");
+  });
+  const deploy = CI.step<Receipt>(
+    delivery.publishStep,
+    function* () {
+      const workspace = yield* build;
+      return yield* delivery.publish(workspace);
+    },
+    { retries: { limit: 0, delay: "1 second" } },
+  );
+  const release = CI.step<Receipt>(
+    "progressive rollout",
+    function* () {
+      const receipt = yield* deploy;
+      yield* delivery.release!(receipt);
+      return receipt;
+    },
+    { retries: { limit: 0, delay: "1 second" } },
+  );
+  return {
+    checkout,
+    lint,
+    test,
+    build,
+    deploy,
+    workflow: CI.workflow("demo", function* () {
+      const source = yield* CI.Source;
+      const changes = yield* source.changes();
+      if (
+        changes.status === "known" &&
+        changes.paths.length > 0 &&
+        changes.paths.every((path) => path.endsWith(".md"))
+      )
+        return;
+      const workspace = yield* build;
+      if (!(yield* workspace.changed("dist/**"))) return;
+      if (delivery.release) return yield* release;
+      return yield* deploy;
+    }),
+  };
+}

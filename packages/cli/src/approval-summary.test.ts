@@ -1,0 +1,94 @@
+// An approval needs only a title: every prompt shows the title alone when there is no summary.
+import assert from "node:assert/strict"
+import { spawnSync } from "node:child_process"
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { fileURLToPath } from "node:url"
+import test from "node:test"
+import * as CIInternal from "@effect-ci/ci/internal"
+import { agentApprovalHint, pushApprovalOf, pushApprovalText } from "./approvals.ts"
+
+const ci = fileURLToPath(new URL("../../ci/src/index.ts", import.meta.url))
+const bin = fileURLToPath(new URL("./effect-ci.ts", import.meta.url))
+
+test("a workflow may ask with a title alone; an agent sees the title and how to answer", () => {
+  const root = mkdtempSync(join(tmpdir(), "effect-ci-approval-summary-"))
+  try {
+    writeFileSync(join(root, "workflow.ts"), `import * as CI from ${JSON.stringify(ci)}
+      export default CI.workflow("ship", function* () {
+        const approval = yield* CI.Approval
+        yield* approval.request({ title: "Ship it?" })
+      })`)
+    const run = (env: Record<string, string>) => spawnSync(process.execPath, [bin, "run", "--workflow", join(root, "workflow.ts"), "--format=text"],
+      { cwd: root, encoding: "utf8", timeout: 30000, env: { ...process.env, AI_AGENT: "", CLAUDECODE: "", EFFECT_CI_REMOTE_URL: "", ...env } })
+    const waiting = run({})
+    assert.notEqual(waiting.status, 0)
+    assert.match(waiting.stderr + waiting.stdout, /Ship it\?/)
+    assert.doesNotMatch(waiting.stderr + waiting.stdout, /undefined/)
+    const approved = run({ EFFECT_CI_APPROVAL: "approved" })
+    assert.equal(approved.status, 0, approved.stderr)
+    assert.match(approved.stdout, /✓ Ship it\?/)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test("a hosted run reports its request for the host to ask, with no CI_APPROVAL_UNAVAILABLE error line", () => {
+  const root = mkdtempSync(join(tmpdir(), "effect-ci-approval-hosted-"))
+  try {
+    writeFileSync(join(root, "workflow.ts"), `import * as CI from ${JSON.stringify(ci)}
+      export default CI.workflow("ship", function* () {
+        const approval = yield* CI.Approval
+        yield* approval.request({ title: "Ship it?", summary: "Lint and build passed." })
+      })`)
+    const hosted = spawnSync(process.execPath, [bin, "run", "--workflow", join(root, "workflow.ts"), "--format=text"],
+      { cwd: root, encoding: "utf8", timeout: 30000, env: { ...process.env, AI_AGENT: "", CLAUDECODE: "", EFFECT_CI_REMOTE_URL: "", NO_COLOR: "1",
+        EFFECT_CI_HOSTED_APPROVALS: "1", EFFECT_CI_HOST_WORKSPACE: "1" } })
+    const output = hosted.stderr + hosted.stdout
+    // The approval exit (ExitCode.approval) and the request line are what the host asks from.
+    assert.equal(hosted.status, 4, output)
+    assert.match(hosted.stderr, new RegExp(`^${CIInternal.approvalRequestMarker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\{"stepId":"ship approval","title":"Ship it\\?"`, "m"))
+    assert.doesNotMatch(output, /CI_APPROVAL_UNAVAILABLE|No approval handler/)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test("the agent hint, a pushed run's prompt and its answer line need no summary", () => {
+  assert.equal(agentApprovalHint({ stepId: "deploy", title: "Ship it?", summary: "" }, "ci run").split("\n")[1]?.startsWith("🤖"), true)
+  const line = `${CIInternal.pushApprovalMarker}${JSON.stringify({ requestId: "r1", stepId: "deploy", title: "Ship it?", summary: "",
+    url: "https://host.example/runs/1/approvals/r1", runUrl: "https://host.example/runs/1" })}`
+  const approval = pushApprovalOf(line)
+  assert.ok(approval, "an empty summary still parses")
+  assert.equal(pushApprovalText(approval), "⏸ Approval requested: Ship it?\n  Run: https://host.example/runs/1\n")
+  // A host that knows its dashboard page: that one link, and nothing else to read.
+  const detailsUrl = "https://dash.cloudflare.com/?to=/:account/workers/workflows/my-host/instance/1"
+  assert.equal(pushApprovalText({ ...approval, detailsUrl }), `⏸ Approval requested: Ship it?\n  Answer: ${detailsUrl}\n`)
+})
+
+test("the command that answers a run is only made of plain names", () => {
+  const event = { type: "approve-deploy-1f3a9c02", workflow: "my-host", instance: "run-1" }
+  assert.deepEqual(CIInternal.approvalEventLines(event).slice(1, 3), [
+    `   cf workflows instances events send approve-deploy-1f3a9c02 --workflow-name my-host --instance-id run-1 --body '{"decision":"yes"}'`,
+    `   After their no, the same with "no".`])
+  for (const forged of ["", "x; rm -rf .", "$(id)", "a b", "--body", "x\n", undefined, 1])
+    for (const name of Object.keys(event)) assert.deepEqual(CIInternal.approvalEventLines({ ...event, [name]: forged as string }), [], `${name}: ${forged}`)
+})
+
+test("an answered approval says so in the run's output: approved, or rejected without a failure footer", () => {
+  const root = mkdtempSync(join(tmpdir(), "effect-ci-approval-line-"))
+  try {
+    writeFileSync(join(root, "workflow.ts"), `import * as CI from ${JSON.stringify(ci)}
+      export default CI.workflow("ship", function* () {
+        const approval = yield* CI.Approval
+        yield* approval.request({ title: "Ship it?" })
+      })`)
+    // --force: the approval answered first would otherwise replay ("⚡ previously approved").
+    const run = (answer: Record<string, string>) => spawnSync(process.execPath, [bin, "run", "--workflow", join(root, "workflow.ts"), "--format=text", "--force"],
+      { cwd: root, encoding: "utf8", timeout: 30000, env: { ...process.env, AI_AGENT: "", CLAUDECODE: "", EFFECT_CI_REMOTE_URL: "", NO_COLOR: "1", ...answer } })
+    // Which variable answered it: the approval's own, or EFFECT_CI_APPROVAL for every request.
+    const approved = run({ EFFECT_CI_APPROVAL_SHIP_IT: "approved" }).stdout.split("\n")
+    assert.ok(approved.includes("✓ Ship it?  approved via EFFECT_CI_APPROVAL_SHIP_IT"), approved.join("\n"))
+    const rejected = run({ EFFECT_CI_APPROVAL: "rejected" }).stdout.split("\n")
+    assert.ok(rejected.includes("× Ship it?  rejected via EFFECT_CI_APPROVAL"), rejected.join("\n"))
+    assert.ok(rejected.some(line => /^× Ship it\? rejected in \d/.test(line)), rejected.join("\n"))
+    assert.ok(!rejected.some(line => /^× ship approval/.test(line)), rejected.join("\n"))
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})

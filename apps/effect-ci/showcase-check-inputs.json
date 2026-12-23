@@ -1,0 +1,11 @@
+{
+  "package.json": "f52d0f27e1feb326f0b8307d4c6a2c54f88e592b8d29b29c9b4fafb153ccf398",
+  "pnpm-lock.yaml": "e9d2e346478850c644a0e2128496be5db007bd41ca723bfe50f20f654143e912",
+  "pnpm-workspace.yaml": "bfb8b907cc0a9478d60fdb680204b5167ca3982856367123ad44050efac44a67",
+  "vite.config.ts": "c94d178273ada114d1e0bfc4e2d34e57e06fc4d41186a64d995f2acadb430914",
+  "tsconfig.json": "23afb848127fccbedff9e5c4a65a27798e53ace59d434294912f154b96245ebd",
+  "index.html": "e7554d5c3c632c2bcba87292bd523f25cdb67915b6001b6c63f78e242fb82c31",
+  "src/app.ts": "04b8af3ea0986e7719a2155bd6c4fd5f909a9fc8a87e6cb5cd9875c1b497c0d4",
+  "src/message.ts": "81e0a716d769c707b52beb657a9fdc9234b8b28b4feafa10ae03b1862676c865",
+  "src/message.test.ts": "8e7ba13fa8cec1fb1121a19d28579a8dcbb5b314fda617f2f85e3ef580d087ef"
+}

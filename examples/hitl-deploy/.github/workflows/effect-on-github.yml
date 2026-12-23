@@ -1,0 +1,16 @@
+name: Effect on GitHub
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/effect-ci.yml
+    with:
+      workflow: examples/hitl-deploy/.agents/ci.ts
+      # Required reviewers on this environment approve the deploy action.
+      environment: production
+    secrets: inherit

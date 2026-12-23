@@ -1,0 +1,9 @@
+dist/
+node_modules/
+.effect-ci/
+.e2e/
+.verification/
+.env.local
+.vite/
+# Created by an explicit effect-ci run; absent in the initial zero-config demo.
+.agents/ci.ts

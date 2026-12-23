@@ -1,0 +1,19 @@
+name: Effect on GitHub
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/effect-ci.yml
+    with:
+      cache-key: custom-build-cache
+      cache-key-files: app/src/input.txt
+      cache-path: app/.cache/build
+      workflow: .agents/ci.ts
+    secrets: inherit

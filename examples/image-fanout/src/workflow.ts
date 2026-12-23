@@ -1,0 +1,35 @@
+import * as CI from "@effect-ci/ci"
+
+/** How each check gets its installed workspace.
+ * - `image`: each check forks from the checkout and installs from the image's
+ *   prefetched store (links only). The runner starts each fork's Container from
+ *   the run's image, and it checks the commit out itself: no snapshot.
+ * - `snapshot`: one shared install; every check forks from a snapshot of it. */
+export type Shape = "image" | "snapshot"
+
+/** The lockfile's packages, fetched into the image (see project/Dockerfile). */
+export const install = "pnpm install --offline --frozen-lockfile --store-dir /pnpm-store"
+
+export const checks = ["typecheck", "test", "format", "bundle"] as const
+
+export const imageFanout = (shape: Shape) => {
+  const checkout = CI.step("checkout", function* () {
+    const source = yield* CI.Source
+    return yield* source.checkout()
+  })
+  const installed = CI.step("install", function* () {
+    const workspace = yield* checkout
+    return yield* workspace.exec(install)
+  })
+  return CI.workflow("image-fanout", function* () {
+    yield* CI.all(checks.map((check) => CI.step(check, shape === "image"
+      ? function* () {
+        const workspace = yield* checkout
+        yield* workspace.exec(`${install} && pnpm ${check}`)
+      }
+      : function* () {
+        const workspace = yield* installed
+        yield* workspace.exec(`pnpm ${check}`)
+      })))
+  })
+}

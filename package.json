@@ -1,0 +1,5 @@
+{
+  "name": "docker-in-docker",
+  "private": true,
+  "type": "module"
+}

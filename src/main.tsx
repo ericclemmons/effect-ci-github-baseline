@@ -9,3 +9,4 @@ createRoot(document.getElementById("root")!).render(
   </StrictMode>,
 );
 export const opened = 1
+export const pushed = 2

@@ -1,0 +1,11 @@
+--- a/.agents/ci.ts
++++ b/.agents/ci.ts
+@@ -43,7 +43,7 @@
+       return;
+     const [, workspace] = yield* CI.all([lint, build]);
+     if (!(yield* workspace.changed(".cloudflare/output/**"))) return;
+-    return yield* deploy;
++    return yield* deploy.pipe(CI.when(CI.Condition.ref("refs/heads/main")));
+   },
+   MergeQueue: CI.all([lint, build]),
+ });

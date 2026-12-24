@@ -753,6 +753,10 @@ gh api repos/{owner}/{repo}/rulesets --jq '.[] | select(.name == "Effect CI") | 
 
 Using another Effect CI host too? `ci login <its address>` makes it the default again.
 
+## Greet one person
+
+`messageFor(name)` in `src/message.ts` returns the shared greeting followed by a welcome for `name`.
+
 ## Next
 
 - [Undo a deploy when a later check fails](../rollback-compensation)

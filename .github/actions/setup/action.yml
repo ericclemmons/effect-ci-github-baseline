@@ -8,3 +8,4 @@ runs:
         node-version: 24
         cache: npm
     - run: npm ci
+      shel: bash

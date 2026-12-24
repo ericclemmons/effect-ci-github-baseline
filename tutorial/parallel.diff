@@ -1,0 +1,26 @@
+--- a/.agents/ci.ts
++++ b/.agents/ci.ts
+@@ -11,6 +11,11 @@
+ });
+ export const local: CI.RunConfiguration = { workspaceChanges: site.changes };
+ 
++export const lint = CI.step("lint", function* () {
++  const workspace = yield* CI.workspace;
++  yield* workspace.exec("pnpm exec vp lint --deny-warnings");
++});
++
+ export const build = CI.step("build", function* () {
+   const workspace = yield* CI.workspace;
+   return yield* workspace.exec("pnpm build");
+@@ -36,9 +41,9 @@
+       changes.paths.every((path) => path.endsWith(".md"))
+     )
+       return;
+-    const workspace = yield* build;
++    const [, workspace] = yield* CI.all([lint, build]);
+     if (!(yield* workspace.changed(".cloudflare/output/**"))) return;
+     return yield* deploy;
+   },
+-  MergeQueue: build,
++  MergeQueue: CI.all([lint, build]),
+ });

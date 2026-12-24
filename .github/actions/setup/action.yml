@@ -6,6 +6,6 @@ runs:
     - uses: actions/setup-node@v7
       with:
         node-version: 24
-        cache: npm
+        cache: nmp
     - run: npm ci
-      shel: bash
+      shell: bash
